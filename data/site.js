@@ -40,15 +40,15 @@ window.SITE = {
   // count: tapılan zəiflik sayı (statistikada cəmlənir)
   // logo: "assets/img/logos/fayl.png" (istəyə bağlı)
   achievements: [
-    { company: "Ever Gauzy", type: "Ever Technologies", severity: "", count: 6, date: "2026-07", logo: "", link: "",
+    { company: "Ever Gauzy", type: "Ever Technologies", severity: "critical", count: 6, date: "2026-07", logo: "", link: "",
       note: {
-        az: "Mənbə kodu analizi ilə 6 zəiflik: tenant-lar arası məlumat sızması, JWT ilə deaktiv hesabın girişi, rate-limit bypass, webhook imza yoxlamasının olmaması və s.",
-        en: "6 vulnerabilities via source-code review: cross-tenant data leak, deactivated accounts keeping JWT access, rate-limit bypass, missing webhook signature checks and more."
+        az: "Mənbə kodu analizi ilə 6 zəiflik: tenant-lar arası məlumat sızması, JWT ilə deaktiv hesabın girişi, rate-limit bypass, webhook imza yoxlamasının olmaması və s. Tapıntılar CVE nömrəsi alıb.",
+        en: "6 vulnerabilities via source-code review: cross-tenant data leak, deactivated accounts keeping JWT access, rate-limit bypass, missing webhook signature checks and more. The findings were assigned CVEs."
       } },
     { company: "TastyIgniter", type: "2 High · 1 Medium · 1 Low", severity: "high", count: 4, date: "2026-08", logo: "", link: "",
       note: {
-        az: "4 zəiflik: Mollie ödənişində sifariş statusunun saxtalaşdırılması, SSRF gadget və şifrə bərpasında timing side-channel-lar. Hamısı üçün CVE sorğusu göndərilib.",
-        en: "4 vulnerabilities: Mollie payment order-status forgery, an SSRF gadget and timing side-channels in password reset. CVE requests submitted for all."
+        az: "4 zəiflik: Mollie ödənişində sifariş statusunun saxtalaşdırılması, SSRF gadget və şifrə bərpasında timing side-channel-lar. Dördü də CVE nömrəsi alıb.",
+        en: "4 vulnerabilities: Mollie payment order-status forgery, an SSRF gadget and timing side-channels in password reset. All four were assigned CVEs."
       } }
   ],
 
@@ -82,13 +82,21 @@ window.SITE = {
   // Təsdiq gözləyən CVE üçün: pending: true  (id hələ yoxdursa id: "" yazın)
   // nümunə: { id: "", pending: true, date: "2026-11", title: { az: "...", en: "..." }, product: "...", link: "" }
   cves: [
-    { id: "", pending: true, date: "2026-08", product: "TastyIgniter", link: "",
+    { id: "CVE-2026-135400", date: "2026-09", product: "Ever Gauzy", link: "https://github.com/ever-co/ever-gauzy/security/advisories/GHSA-3cgp-wmrg-4fqg",
+      title: { az: "Deaktiv edilmiş hesab JWT ilə tam API girişini saxlayır", en: "Deactivated account keeps full API access via its JWT" } },
+    { id: "CVE-2026-135399", date: "2026-09", product: "Ever Gauzy", link: "https://github.com/ever-co/ever-gauzy/security/advisories/GHSA-m8xc-8pwr-89fj",
+      title: { az: "Rolu endirilmiş Super Admin köhnə token ilə səlahiyyətlərini saxlayır", en: "Demoted Super Admin keeps their powers via an already-issued token" } },
+    { id: "CVE-2026-135402", date: "2026-09", product: "Ever Gauzy", link: "https://github.com/ever-co/ever-gauzy/security/advisories/GHSA-mggh-g9p3-hwrm",
+      title: { az: "GitHub webhook imzası yoxlanılmır: saxta hadisə göndərmək mümkündür", en: "GitHub webhook signature never verified: forged events accepted" } },
+    { id: "CVE-2026-135403", date: "2026-09", product: "Ever Gauzy", link: "https://github.com/ever-co/ever-gauzy/security/advisories/GHSA-86mw-2crg-vmhc",
+      title: { az: "Saxta IP başlığı ilə login rate-limit bypass", en: "Login rate-limit bypass via spoofed IP headers" } },
+    { id: "CVE-2026-134021", date: "2026-08", product: "TastyIgniter", link: "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-whc7-2g23-hfwj",
       title: { az: "Mollie ödənişində sifariş statusunun saxtalaşdırılması", en: "Mollie payment order status forgery" } },
-    { id: "", pending: true, date: "2026-08", product: "TastyIgniter", link: "",
+    { id: "CVE-2026-134024", date: "2026-08", product: "TastyIgniter", link: "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-rfq9-vxwf-vmg8",
       title: { az: "Media::addFromUrl() SSRF gadget", en: "SSRF gadget in Media::addFromUrl()" } },
-    { id: "", pending: true, date: "2026-08", product: "TastyIgniter", link: "",
+    { id: "CVE-2026-134023", date: "2026-08", product: "TastyIgniter", link: "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-46f8-hgf3-9p6m",
       title: { az: "Şifrə bərpa kodunda timing side-channel", en: "Timing side-channel in password reset code comparison" } },
-    { id: "", pending: true, date: "2026-08", product: "TastyIgniter", link: "",
+    { id: "CVE-2026-134022", date: "2026-08", product: "TastyIgniter", link: "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-w5x6-r6v9-m8mg",
       title: { az: "Şifrə bərpasında cavab vaxtı ilə hesab mövcudluğunun sızması", en: "Account existence leak via password-reset response timing" } }
   ],
 
@@ -112,12 +120,12 @@ window.SITE = {
         az: [
           "Əl ilə mənbə kodu analizi ilə TastyIgniter-də 4 zəiflik aşkarladım və məsuliyyətli şəkildə bildirdim.",
           "GitHub Security Advisories vasitəsilə maintainer-lərlə koordinasiyalı açıqlama: 2 High, 1 Medium, 1 Low.",
-          "Reporter və collaborator kimi qeyd olundum; hər 4 tapıntı üçün CVE sorğusu göndərildi."
+          "Reporter və collaborator kimi qeyd olundum; hər 4 tapıntı CVE nömrəsi aldı (CVE-2026-134021 — 134024)."
         ],
         en: [
           "Discovered and responsibly disclosed four vulnerabilities in TastyIgniter through manual source-code review.",
           "Coordinated disclosure with maintainers via GitHub Security Advisories; published as 2 High, 1 Medium and 1 Low.",
-          "Credited as Reporter and collaborator; CVE requests submitted for all four findings."
+          "Credited as Reporter and collaborator; all four findings were assigned CVEs (CVE-2026-134021 to 134024)."
         ]
       }
     },
